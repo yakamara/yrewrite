@@ -41,7 +41,7 @@ $applyUrl = Url::backendPage($params['page'], ['article_id' => $articleId, 'lang
 
 // The URL settings live on rex_article and apply to all languages.
 $data = UrlSettings::fromArticle($article);
-$form = new Form($data, name: 'yrewrite_url', vertical: true);
+$form = new Form($data, name: 'yrewrite_url');
 
 if ($form->handleRequest()) {
     if ('CUSTOM' === $data->urlType && !preg_match('/^[%#_\.+\-\/a-zA-Z0-9]*$/', $data->url)) {

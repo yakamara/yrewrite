@@ -32,7 +32,7 @@ $applyUrl = Url::backendPage($params['page'], ['article_id' => $articleId, 'lang
 
 // The SEO settings live on rex_article and apply to all languages.
 $data = SeoSettings::fromArticle($article);
-$form = new Form($data, name: 'yrewrite_seo', vertical: true);
+$form = new Form($data, name: 'yrewrite_seo');
 
 if ($form->handleRequest()) {
     $sql = Sql::factory();
