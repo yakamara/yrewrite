@@ -283,7 +283,7 @@ class YRewrite
         $path = '';
 
         // same domain id check
-        if (!$fullpath && isset(self::$paths['paths'][$domainName][$id][$clang])) {
+        if (!$fullpath && null !== $domainName && isset(self::$paths['paths'][$domainName][$id][$clang])) {
             $domain = self::getDomainByName($domainName);
             $path = $domain->getPath() . self::$paths['paths'][$domainName][$id][$clang];
         }
