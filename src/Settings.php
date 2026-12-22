@@ -6,10 +6,14 @@ use Redaxo\Core\Addon\Addon;
 use Redaxo\Core\Core;
 use Redaxo\Core\Filesystem\Url;
 use Redaxo\Core\Http\Request;
+use Redaxo\Core\View\Component\Button;
+use Redaxo\Core\View\Component\ButtonToolbar;
+use Redaxo\Core\View\Component\ButtonVariant;
 use Redaxo\Core\View\Component\Section;
 use Redaxo\Core\View\Component\SectionVariant;
 use Redaxo\Core\View\Fragment;
 use Redaxo\Core\View\Html;
+use Redaxo\Core\View\HtmlAttributes;
 use Redaxo\Core\View\Message;
 
 /**
@@ -65,18 +69,17 @@ class Settings
         $fragment->setVar('elements', $checkboxElements, false);
         $checkboxes = $fragment->parse('core/form/checkbox.php');
 
-        $submitElements = [
-            ['field' => '<button class="rex-button" data-variant="success" type="submit" name="submit" value="1" ' . \Redaxo\Core\Backend\Accesskey::attributes($addon->i18n('save'), 'save') . '>' . $addon->i18n('save') . '</button>'],
-        ];
-
-        $fragment = new Fragment();
-        $fragment->setVar('flush', true);
-        $fragment->setVar('elements', $submitElements, false);
-        $submit = $fragment->parse('core/form/submit.php');
+        $submit = new ButtonToolbar([new Button(
+            Html::raw($addon->i18n('save')),
+            variant: ButtonVariant::Primary,
+            accesskey: 'save',
+            type: 'submit',
+            attributes: new HtmlAttributes(['name' => 'submit', 'value' => '1']),
+        )]);
 
         return '
             <form action="' . Url::currentBackendPage() . '" method="post">
-                ' . new Section($addon->i18n('settings'), Html::raw($checkboxes), footer: Html::raw($submit), variant: SectionVariant::Edit)->render() . '
+                ' . new Section($addon->i18n('settings'), Html::raw($checkboxes), footer: $submit, variant: SectionVariant::Edit)->render() . '
             </form>
         ';
     }
