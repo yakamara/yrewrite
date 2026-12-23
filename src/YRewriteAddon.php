@@ -4,6 +4,7 @@ namespace Yakamara\YRewrite;
 
 use Override;
 use Redaxo\Core\Addon\Addon;
+use Redaxo\Core\Addon\ExtensionPoint\AddonsBooted;
 use Redaxo\Core\Addon\LoadOrder;
 use Redaxo\Core\Addon\OwnedSchema;
 use Redaxo\Core\Backend\MainPage;
@@ -69,7 +70,7 @@ class YRewriteAddon extends Addon
         Permission::register('yrewrite[seo]', I18n::msg('yrewrite_perm_seo_edit'));
         Permission::register('yrewrite[forward]', $this->i18n('forward'));
 
-        Extension::register('PACKAGES_INCLUDED', function (): void {
+        Extension::register(AddonsBooted::class, function (): void {
             YRewrite::init();
 
             // the backend previews articles of other domains in frames, e.g. in the article history
@@ -197,7 +198,7 @@ class YRewriteAddon extends Addon
         }, ExtensionLevel::Early);
 
         if ('sitemap' === Request::request('rex_yrewrite_func', 'string')) {
-            Extension::register('PACKAGES_INCLUDED', static function (): void {
+            Extension::register(AddonsBooted::class, static function (): void {
                 new Seo()->sendSitemap();
             }, ExtensionLevel::Late);
         }
