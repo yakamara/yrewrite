@@ -9,6 +9,7 @@ use Redaxo\Core\Filesystem\File;
 use Redaxo\Core\Filesystem\Path;
 use Redaxo\Core\Filesystem\Url;
 use Redaxo\Core\Http\Request;
+use Redaxo\Core\Http\Response;
 use Redaxo\Core\MediaPool\Media;
 
 /**
@@ -29,6 +30,8 @@ class Forward
         302 => '302 - Found',
         303 => '303 - See Other',
         307 => '307 - Temporary Redirect',
+        308 => '308 - Permanent Redirect',
+        410 => '410 - Gone',
     ];
 
     public static function init(): void
@@ -39,8 +42,9 @@ class Forward
 
     /**
      * @param array<string, mixed> $params
+     * @return false|array{article_id: int, clang: int} the not-found article for status 410
      */
-    public static function getForward(array $params): false
+    public static function getForward(array $params): false|array
     {
         // Url wurde von einer anderen Extension bereits gesetzt
         if (isset($params['subject']) && '' != $params['subject']) {
@@ -78,6 +82,14 @@ class Forward
                 }
             }
 
+            // 410: the page was removed on purpose – no target, the not-found article is shown with status 410
+            if (410 === (int) $p['movetype']) {
+                $forwardUrl = '';
+                $matchingParams = count($p['params'] ?? []);
+                $matched = $p;
+                continue;
+            }
+
             if ('article' === $p['type'] && Article::get((int) $p['article_id'], (int) $p['clang'])) {
                 $forwardUrl = Url::article((int) $p['article_id'], (int) $p['clang']);
             } elseif ('media' === $p['type'] && Media::get((string) $p['media'])) {
@@ -90,6 +102,12 @@ class Forward
                 $matchingParams = count($p['params'] ?? []);
                 $matched = $p;
             }
+        }
+
+        if (null !== $matched && 410 === (int) $matched['movetype']) {
+            Response::setStatus('410 Gone');
+
+            return ['article_id' => $domain->getNotfoundId(), 'clang' => $domain->getStartClang()];
         }
 
         if ('' != $forwardUrl && null !== $matched) {

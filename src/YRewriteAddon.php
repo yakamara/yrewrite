@@ -203,7 +203,7 @@ class YRewriteAddon extends Addon
             }, ExtensionLevel::Late);
         }
 
-        Extension::register('YREWRITE_PREPARE', static function (ExtensionPoint $ep): false {
+        Extension::register('YREWRITE_PREPARE', static function (ExtensionPoint $ep): false|array {
             $params = $ep->getParams();
             $params['subject'] = $ep->subject;
             return Forward::getForward($params);

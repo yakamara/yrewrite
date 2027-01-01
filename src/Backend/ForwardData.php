@@ -32,6 +32,8 @@ final class ForwardData
         302 => new Translatable('yrewrite_forward_302'),
         303 => new Translatable('yrewrite_forward_303'),
         307 => new Translatable('yrewrite_forward_307'),
+        308 => new Translatable('yrewrite_forward_308'),
+        410 => new Translatable('yrewrite_forward_410'),
     ])]
     public int $movetype = 303;
 

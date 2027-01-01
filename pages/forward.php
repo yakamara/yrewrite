@@ -164,6 +164,9 @@ if ($showlist) {
         return Html::raw('<a href="' . escape($url) . '" target="_blank" rel="noopener"><i class="rex-icon fa-up-right-from-square"></i> ' . escape($url) . '</a>');
     });
     $list->column('forward_target', $this->i18n('forward_type'), static function (array $row): string {
+        if (410 === (int) $row['movetype']) {
+            return '–';
+        }
         switch ($row['type']) {
             case 'article':
                 $article = Article::get((int) $row['article_id'], (int) $row['clang']);
