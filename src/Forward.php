@@ -126,5 +126,6 @@ class Forward
         unset($row);
 
         File::put(self::$pathfile, (string) json_encode($content));
+        self::$paths = $content;
     }
 }
