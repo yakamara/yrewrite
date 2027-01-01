@@ -43,9 +43,11 @@ YRewrite wird in REDAXO 6 über Composer eingebunden.
    php bin/console addon:install yrewrite
    ```
 
-3. `.htaccess` einrichten: im Backend unter **YRewrite → Setup** auf *.htaccess-Datei setzen*
-   klicken. Damit wird die Datei im öffentlichen Verzeichnis (`public/`) erstellt bzw. ersetzt,
-   die für das Rewriting nötig ist. Eine bereits vorhandene `.htaccess` vorher sichern.
+3. `.htaccess` einrichten: Bei der Installation setzt YRewrite die Datei im öffentlichen Verzeichnis
+   (`public/`) selbst, wenn dort noch keine `.htaccess` mit Rewrite-Regeln liegt – etwa die des neuen
+   Projekts. Eine eigene `.htaccess` mit Rewrite-Regeln bleibt unverändert. Nachträglich oder zum
+   Ersetzen: im Backend unter **YRewrite → Setup** auf *.htaccess-Datei setzen* klicken. Eine bereits
+   vorhandene `.htaccess` vorher sichern.
 
    > Auf NGINX greift keine `.htaccess`. Dort die Rewrite-Regeln direkt im Server-Block
    > hinterlegen.
