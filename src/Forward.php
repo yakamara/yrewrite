@@ -55,6 +55,7 @@ class Forward
 
         $forwardUrl = '';
         $matchingParams = -1;
+        $matchingPrefix = -1;
         $matched = null;
         foreach (self::$paths as $p) {
             $forwardDomain = YRewrite::getDomainById((int) $p['domain_id']);
@@ -63,12 +64,26 @@ class Forward
                 continue;
             }
 
+            // "foo/*" forwards "foo" and everything below; exact URLs win, then the longest prefix
             $pUrl = urldecode((string) $p['url']);
-            if ($pUrl !== $url && $pUrl . '/' !== $url) {
+            $rest = null;
+            if (str_ends_with($pUrl, '/*')) {
+                $prefix = substr($pUrl, 0, -2);
+                if ($url === $prefix || $url === $prefix . '/') {
+                    $rest = '';
+                } elseif (str_starts_with($url, $prefix . '/')) {
+                    $rest = mb_substr((string) $params['url'], mb_strlen($prefix) + 1);
+                } else {
+                    continue;
+                }
+                $prefixLength = mb_strlen($prefix);
+            } elseif ($pUrl === $url || $pUrl . '/' === $url) {
+                $prefixLength = PHP_INT_MAX;
+            } else {
                 continue;
             }
 
-            if (count($p['params'] ?? []) <= $matchingParams) {
+            if ($prefixLength < $matchingPrefix || ($prefixLength === $matchingPrefix && count($p['params'] ?? []) <= $matchingParams)) {
                 continue;
             }
 
@@ -84,10 +99,15 @@ class Forward
                 $forwardUrl = Url::media((string) $p['media']);
             } elseif ('extern' === $p['type'] && '' != $p['extern']) {
                 $forwardUrl = (string) $p['extern'];
+                // "/new/*" as target takes over the rest of the requested URL
+                if (null !== $rest && str_ends_with($forwardUrl, '*')) {
+                    $forwardUrl = substr($forwardUrl, 0, -1) . $rest;
+                }
             }
 
             if ('' != $forwardUrl) {
                 $matchingParams = count($p['params'] ?? []);
+                $matchingPrefix = $prefixLength;
                 $matched = $p;
             }
         }

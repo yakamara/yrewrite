@@ -75,7 +75,7 @@ if ('edit' === $func || 'add' === $func) {
         $form = new Form($data, name: 'yrewrite_forward', title: 'edit' === $func ? $this->i18n('forward_edit') : $this->i18n('forward_add'), cancelUrl: Url::currentBackendPage());
 
         if ($form->handleRequest()) {
-            if (!preg_match('@^[%_\.+\-\w]+[/%_\.+\,\-\w]*(?<!\/)(?:\?.+)?$@u', $data->url)) {
+            if (!preg_match('@^[%_\.+\-\w]+[/%_\.+\,\-\w]*(?<!\/)(?:/\*|\?.+)?$@u', $data->url)) {
                 $form->addError($this->i18n('warning_chars'), 'url');
             }
             $exists = Sql::factory()->getArray('SELECT id FROM ' . $table . ' WHERE domain_id = ? AND url = ? AND id <> ?', [$data->domainId ?? 0, $data->url, $dataId]);
