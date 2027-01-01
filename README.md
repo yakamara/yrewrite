@@ -37,10 +37,11 @@ YRewrite wird in REDAXO 6 über Composer eingebunden.
    composer require yakamara/yrewrite
    ```
 
-2. AddOn installieren und aktivieren – im Backend unter *AddOns* oder über die Konsole:
+2. Datenbank anpassen – legt die Tabellen von YRewrite an. Ein per Composer eingebundenes AddOn ist in
+   REDAXO 6 aktiv, ein eigenes Installieren gibt es nicht:
 
    ```bash
-   php bin/console addon:install yrewrite
+   php bin/console migrate
    ```
 
 3. `.htaccess` einrichten: im Backend unter **YRewrite → Setup** auf *.htaccess-Datei setzen*
