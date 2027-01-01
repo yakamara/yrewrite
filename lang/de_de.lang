@@ -129,6 +129,7 @@ yrewrite_forward_no_domain_selected = Bitte eine Domain auswählen
 yrewrite_forward_status = Status
 yrewrite_forward_active = aktiv
 yrewrite_forward_inactive = inaktiv
+yrewrite_forward_all_domains = alle Domains
 yrewrite_forward_url = aufgerufene URL
 yrewrite_forward_url_info = Die URL muss ohne <code>/</code> am Anfang und Ende eingetragen werden, zum Beispiel <code>"foo/bar"</code>. Die Variante mit <code>/</code> wird automatisch auch weitergeleitet.<br> Optional können auch Parameter angegeben werden, zum Beispiel <code>"foo/bar?x=1&y=2"</code>.
 yrewrite_forward_type = Weiterleitung an

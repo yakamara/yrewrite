@@ -160,6 +160,9 @@ if ($showlist) {
     );
     $list->column('id', 'id', sortable: true, link: $editUrl);
     $list->column('domain_id', $this->i18n('forward_url'), static function (array $row): Html {
+        if (0 === (int) $row['domain_id']) {
+            return Html::raw(escape(I18n::msg('yrewrite_forward_all_domains') . ': /' . $row['url']));
+        }
         $url = (YRewrite::getDomainById((int) $row['domain_id'])?->getUrl() ?? '') . $row['url'];
         return Html::raw('<a href="' . escape($url) . '" target="_blank" rel="noopener"><i class="rex-icon fa-up-right-from-square"></i> ' . escape($url) . '</a>');
     });
