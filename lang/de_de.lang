@@ -130,7 +130,7 @@ yrewrite_forward_status = Status
 yrewrite_forward_active = aktiv
 yrewrite_forward_inactive = inaktiv
 yrewrite_forward_url = aufgerufene URL
-yrewrite_forward_url_info = Die URL muss ohne <code>/</code> am Anfang und Ende eingetragen werden, zum Beispiel <code>"foo/bar"</code>. Die Variante mit <code>/</code> wird automatisch auch weitergeleitet.<br> Optional können auch Parameter angegeben werden, zum Beispiel <code>"foo/bar?x=1&y=2"</code>.
+yrewrite_forward_url_info = Die URL muss ohne <code>/</code> am Anfang und Ende eingetragen werden, zum Beispiel <code>"foo/bar"</code>. Die Variante mit <code>/</code> wird automatisch auch weitergeleitet.<br> Optional können auch Parameter angegeben werden, zum Beispiel <code>"foo/bar?x=1&y=2"</code>. Mit <code>/*</code> am Ende (<code>"alt/*"</code>) werden auch alle Adressen darunter weitergeleitet; endet ein eigener Link auf <code>*</code> (<code>"/neu/*"</code>), wird der Rest der Adresse angehängt.
 yrewrite_forward_type = Weiterleitung an
 yrewrite_forward_type_article = Artikel
 yrewrite_forward_type_extern = eigener Link
