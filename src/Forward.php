@@ -63,6 +63,12 @@ class Forward
                 continue;
             }
 
+            // expired forwards are switched off on the next rebuild of the path file only
+            $expiryDate = (string) ($p['expiry_date'] ?? '');
+            if ('' !== $expiryDate && !str_starts_with($expiryDate, '0000') && $expiryDate < date('Y-m-d')) {
+                continue;
+            }
+
             $pUrl = urldecode((string) $p['url']);
             if ($pUrl !== $url && $pUrl . '/' !== $url) {
                 continue;
@@ -113,7 +119,12 @@ class Forward
     public static function generatePathFile(): void
     {
         $gc = Sql::factory();
-        $content = $gc->getArray('select * from ' . (Core::TABLE_PREFIX . 'yrewrite_forward'));
+        // only active forwards; expired ones are switched off in YRewrite::generatePathFile(), but only on the next
+        // rebuild, so the date is checked here as well
+        $content = $gc->getArray(
+            'SELECT * FROM ' . Core::TABLE_PREFIX . 'yrewrite_forward WHERE status = 1 AND (expiry_date IS NULL OR expiry_date <= "0000-00-00" OR expiry_date >= ?)',
+            [date('Y-m-d')],
+        );
 
         foreach ($content as &$row) {
             $url = explode('?', (string) $row['url'], 2);
