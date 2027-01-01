@@ -34,6 +34,8 @@ use Redaxo\Core\Database\Table;
 use Redaxo\Core\ExtensionPoint\Extension;
 use Redaxo\Core\ExtensionPoint\ExtensionLevel;
 use Redaxo\Core\ExtensionPoint\ExtensionPoint;
+use Redaxo\Core\Filesystem\File;
+use Redaxo\Core\Filesystem\Path;
 use Redaxo\Core\Http\Request;
 use Redaxo\Core\Language\ExtensionPoint\LanguageAdded;
 use Redaxo\Core\Language\ExtensionPoint\LanguageDeleted;
@@ -325,6 +327,14 @@ class YRewriteAddon extends Addon
         $c->setQuery('ALTER TABLE `' . (Core::TABLE_PREFIX . 'yrewrite_domain') . '` CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;');
         $c->setQuery('ALTER TABLE `' . (Core::TABLE_PREFIX . 'yrewrite_alias') . '` CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;');
         $c->setQuery('ALTER TABLE `' . (Core::TABLE_PREFIX . 'yrewrite_forward') . '` CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;');
+
+        // A new REDAXO 6 project ships a public/.htaccess without rewrite rules: then only the start page works,
+        // and sitemap.xml and robots.txt return 404. Set ours (like Setup → ".htaccess") – but never replace a
+        // .htaccess that already rewrites, it may be the project's own.
+        $htaccess = Path::frontend('.htaccess');
+        if (!str_contains((string) File::get($htaccess, ''), 'RewriteRule')) {
+            YRewrite::copyHtaccess();
+        }
 
         Addon::require('yrewrite')->clearCache();
     }
