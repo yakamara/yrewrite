@@ -129,6 +129,7 @@ yrewrite_forward_no_domain_selected = Please select a domain
 yrewrite_forward_status = Status
 yrewrite_forward_active = active
 yrewrite_forward_inactive = inactive
+yrewrite_forward_all_domains = all domains
 yrewrite_forward_url = requested URL
 yrewrite_forward_url_info = The URL must be entered without a <code>/</code> at the start and end, for example <code>"foo/bar"</code>. The variant with <code>/</code> is also forwarded automatically.<br> Optionally parameters can be given, for example <code>"foo/bar?x=1&y=2"</code>.
 yrewrite_forward_type = Forward to

@@ -9,6 +9,7 @@ use Redaxo\Core\Form\Field\DatePicker;
 use Redaxo\Core\Form\Field\MediaPicker;
 use Redaxo\Core\Form\Field\Text;
 use Redaxo\Core\MediaPool\Media;
+use Redaxo\Core\Translation\I18n;
 use Redaxo\Core\Translation\Translatable;
 
 /**
@@ -21,7 +22,7 @@ final class ForwardData
     #[Choice(new Translatable('yrewrite_forward_status'), choices: [1 => new Translatable('yrewrite_forward_active'), 0 => new Translatable('yrewrite_forward_inactive')])]
     public int $status = 1;
 
-    #[Choice(new Translatable('yrewrite_domain'), choices: AliasData::domainChoices(...), required: true, placeholder: '')]
+    #[Choice(new Translatable('yrewrite_domain'), choices: self::domainChoices(...), required: true, placeholder: '')]
     public ?int $domainId = null;
 
     #[Text(new Translatable('yrewrite_forward_url'), note: new Translatable('yrewrite_forward_url_info'), required: true, maxLength: 255)]
@@ -57,12 +58,22 @@ final class ForwardData
     #[DatePicker(new Translatable('yrewrite_expiry_date'))]
     public ?string $expiryDate = null;
 
+    /**
+     * The domains and, as 0, all domains.
+     *
+     * @return array<int, string>
+     */
+    public static function domainChoices(): array
+    {
+        return [0 => I18n::msg('yrewrite_forward_all_domains')] + AliasData::domainChoices();
+    }
+
     /** @param array<string, mixed> $row */
     public static function fromRow(array $row): self
     {
         $data = new self();
         $data->status = (int) $row['status'];
-        $data->domainId = (int) $row['domain_id'] ?: null;
+        $data->domainId = (int) $row['domain_id'];
         $data->url = (string) $row['url'];
         $data->movetype = (int) $row['movetype'] ?: 303;
         $data->type = (string) $row['type'] ?: 'article';

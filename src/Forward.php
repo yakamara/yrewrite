@@ -55,11 +55,12 @@ class Forward
 
         $forwardUrl = '';
         $matchingParams = -1;
+        $matchingDomain = -1;
         $matched = null;
         foreach (self::$paths as $p) {
-            $forwardDomain = YRewrite::getDomainById((int) $p['domain_id']);
-
-            if (!$forwardDomain || $forwardDomain !== $domain) {
+            // domain 0: the forward applies to all domains; a forward of the domain itself wins
+            $forDomain = 0 === (int) $p['domain_id'] ? 0 : 1;
+            if (1 === $forDomain && YRewrite::getDomainById((int) $p['domain_id']) !== $domain) {
                 continue;
             }
 
@@ -68,7 +69,7 @@ class Forward
                 continue;
             }
 
-            if (count($p['params'] ?? []) <= $matchingParams) {
+            if ($forDomain < $matchingDomain || ($forDomain === $matchingDomain && count($p['params'] ?? []) <= $matchingParams)) {
                 continue;
             }
 
@@ -88,6 +89,7 @@ class Forward
 
             if ('' != $forwardUrl) {
                 $matchingParams = count($p['params'] ?? []);
+                $matchingDomain = $forDomain;
                 $matched = $p;
             }
         }
